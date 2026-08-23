@@ -1,102 +1,112 @@
+/* =================================================== */
+/* Variables de Colores Vívidos / Neón */
+/* =================================================== */
 :root {
-    --bg-dark: #0a0b0e;
-    --bg-card: #12141a;
-    --bg-card-hover: #1a1d26;
-    --gold-primary: #d4af37;
-    --gold-glow: rgba(212, 175, 55, 0.35);
-    --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
-    --wa-green: #25d366;
-    --wa-green-hover: #1eaa53;
-    --text-main: #f0f2f5;
-    --text-muted: #9ba1b0;
-    --font-heading: 'Cinzel', serif;
-    --font-body: 'Plus Jakarta Sans', sans-serif;
+  --bg-gradient: linear-gradient(135deg, #0d0614 0%, #1a0933 100%);
+  --logo-gradient: linear-gradient(45deg, #ff007f, #7928ca, #00dfd8);
+  --accent-pink: #ff007f;
+  --accent-cyan: #00dfd8;
+  --text-light: #ffffff;
+  --text-muted: #d0c8e0;
 }
 
-/* Reset Base */
-*, *::before, *::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    font-family: var(--font-body);
-    background-color: var(--bg-dark);
-    color: var(--text-main);
-}
-
+/* Estilos Generales */
 body {
-    overflow-x: hidden;
-    line-height: 1.6;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-light);
+  min-height: 100vh;
 }
 
-/* Header & Navegación */
-.header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 20px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(10, 11, 14, 0.85);
-    backdrop-filter: blur(12px);
-    z-index: 1000;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.logo {
-    font-family: var(--font-heading);
-    font-size: 1.8rem;
-    font-weight: 900;
-    color: var(--text-main);
-    text-decoration: none;
-    letter-spacing: 2px;
-}
-
-.logo span {
-    color: var(--gold-primary);
-}
-
+/* =================================================== */
+/* Header / Navbar en Pantallas Grandes (Escritorio) */
+/* =================================================== */
 .navbar {
-    display: flex;
-    gap: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 3rem;
+  background: rgba(15, 8, 25, 0.7);
+  backdrop-filter: blur(10px); /* Efecto de cristal esmerilado */
+  border-bottom: 1px solid rgba(255, 0, 127, 0.2);
+  box-shadow: 0 4px 20px rgba(255, 0, 127, 0.15);
 }
 
-.navbar a {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.95rem;
-    transition: color 0.3s ease, transform 0.3s ease;
-    position: relative;
+/* Título / Logo "LUMINA" con Gradiente Vívido */
+.logo {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  background: var(--logo-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 25px rgba(255, 0, 127, 0.5);
 }
 
-.navbar a::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 0;
-    width: 0%;
-    height: 2px;
-    background: var(--gold-gradient);
-    transition: width 0.3s ease;
+/* Lista de Enlaces */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.navbar a:hover {
-    color: var(--text-main);
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
 }
 
-.navbar a:hover::after {
-    width: 100%;
+/* Efecto Hover Llamativo */
+.nav-links a:hover {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 10px rgba(0, 223, 216, 0.8);
 }
 
-.nav-btn {
-    padding: 10px 20px;
-    font-size: 0.85rem;
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: var(--accent-pink);
+  transition: width 0.3s ease;
+  box-shadow: 0 0 8px var(--accent-pink);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* =================================================== */
+/* Pantallas Pequeñas (Título al Centro y Enlaces Debajo) */
+/* =================================================== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column; /* Alinea verticalmente */
+    align-items: center;     /* Centra todo horizontalmente */
+    text-align: center;
+    padding: 1.5rem 1rem;
+    gap: 1.2rem;             /* Espacio entre LUMINA y los enlaces */
+  }
+
+  .logo {
+    font-size: 2.2rem;       /* Título destacado al centro */
+  }
+
+  .nav-links {
+    flex-direction: row;     /* O usa 'column' si quieres los enlaces en lista vertical */
+    flex-wrap: wrap;        /* Permite acomodarse ordenadamente en pantallas muy estrechas */
+    justify-content: center; /* Centra los enlaces debajo de LUMINA */
+    gap: 1.2rem;
+  }
 }
 
 /* Botón WhatsApp Estilizado */
